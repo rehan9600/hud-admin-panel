@@ -1,0 +1,21 @@
+.placeholder {
+  padding: 2rem;
+}
+
+.content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}

@@ -1,0 +1,67 @@
+<header class="app-header">
+  <div class="header-inner">
+    <button class="icon-btn sidebar-toggle" type="button" aria-label="Toggle sidebar" (click)="toggleSidebar.emit()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <a class="brand" href="javascript:void(0)">
+      <span class="brand-icon">H</span>
+      <span class="brand-text">HUD ADMIN</span>
+    </a>
+
+    <div class="header-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search..." />
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" aria-label="Theme" (click)="toggleTheme.emit()">
+        <i class="fa-regular fa-sun"></i>
+      </button>
+
+      <div class="dropdown">
+        <button class="icon-btn" data-bs-toggle="dropdown" type="button" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="badge-dot"></span>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+          <div class="dropdown-header">Notifications</div>
+          <a class="dropdown-item" href="javascript:void(0)">
+            <span class="icon"><i class="fa-solid fa-circle"></i></span>
+            <div>
+              <div class="title">Server rebooted</div>
+              <div class="time">3 minutes ago</div>
+            </div>
+          </a>
+          <a class="dropdown-item" href="javascript:void(0)">
+            <span class="icon"><i class="fa-solid fa-circle"></i></span>
+            <div>
+              <div class="title">New user registered</div>
+              <div class="time">10 minutes ago</div>
+            </div>
+          </a>
+          <div class="dropdown-footer">
+            <a href="javascript:void(0)">View all</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="user-btn" data-bs-toggle="dropdown" type="button">
+          <span class="avatar">H</span>
+          <span class="user-info">
+            <span class="name">Profile</span>
+            <span class="email">username@account.com</span>
+          </span>
+          <i class="fa-solid fa-angle-down"></i>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+          <a class="dropdown-item" href="javascript:void(0)">Profile</a>
+          <a class="dropdown-item" href="javascript:void(0)">Settings</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="javascript:void(0)">Log out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

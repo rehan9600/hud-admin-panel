@@ -1,0 +1,113 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 2rem 1.25rem;
+}
+
+.page-header h1 {
+  font-size: 1.4rem;
+  letter-spacing: 0.35rem;
+  color: var(--text);
+  font-weight: 600;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--muted-2);
+  margin-top: 0.25rem;
+  letter-spacing: 0.1rem;
+}
+
+.page-description {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+}
+
+.breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.page-card {
+  margin: 0 2rem 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  padding: 1.5rem 1.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-header h2 {
+  color: var(--text);
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.card-header p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.card-body {
+  padding: 1.5rem;
+  color: var(--text);
+}
+
+.table {
+  color: var(--text);
+}
+
+.table thead th {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.table tbody tr {
+  border-color: var(--border);
+}
+
+.theme-pagination {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.theme-pagination .page-link {
+  background: var(--pill);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.theme-pagination .page-link.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+@media (max-width: 992px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .page-card {
+    margin: 0 1rem 1.5rem;
+  }
+}

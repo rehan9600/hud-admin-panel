@@ -1,0 +1,104 @@
+<section class="page-header">
+  <div>
+    <h1>TABLES</h1>
+    <div class="subtitle">/ TABLE PLUGINS</div>
+    <p class="page-description">Table Plugins page header description goes here...</p>
+  </div>
+  <nav class="breadcrumb">
+    <a href="javascript:void(0)">Home</a>
+    <span>/</span>
+    <span>Tables</span>
+    <span>/</span>
+    <span>Table Plugins</span>
+  </nav>
+</section>
+
+<section class="page-card">
+  <div class="card-header">
+    <div>
+      <h2>Datatable</h2>
+      <p>DataTables is a plug-in for the jQuery Javascript library. It is a highly flexible tool, built upon the foundations of progressive enhancement, that adds all of these advanced features to any HTML table.</p>
+    </div>
+  </div>
+  <div class="card-body">
+    <table id="datatableDefault" class="table text-nowrap w-100">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Position</th>
+          <th>Office</th>
+          <th>Age</th>
+          <th>Start date</th>
+          <th>Salary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rows">
+          <td>{{ row.name }}</td>
+          <td>{{ row.position }}</td>
+          <td>{{ row.office }}</td>
+          <td>{{ row.age }}</td>
+          <td>{{ row.startDate }}</td>
+          <td>{{ row.salary }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="page-card">
+  <div class="card-header">
+    <div>
+      <h2>Basic Table</h2>
+      <p>Bootstrap table is an extended table to the integration with some of the most widely used CSS frameworks.</p>
+    </div>
+  </div>
+  <div class="card-body">
+    <table
+      id="basicTable"
+      class="table"
+      data-sort-class="table-active"
+      data-sortable="true"
+      data-search="true"
+      data-pagination="true"
+      data-show-refresh="true"
+      data-show-columns="true"
+      data-show-fullscreen="true"
+      data-height="460"
+    >
+      <thead>
+        <tr>
+          <th data-field="id" data-sortable="true">#</th>
+          <th data-field="name" data-sortable="true">Item</th>
+          <th data-field="price" data-sortable="true">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of basicRows">
+          <td>{{ row.id }}</td>
+          <td>{{ row.name }}</td>
+          <td>{{ row.price }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="page-card">
+  <div class="card-header">
+    <div>
+      <h2>Additional Links</h2>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="pagination theme-pagination">
+      <a class="page-link" href="javascript:void(0)">First</a>
+      <a class="page-link" href="javascript:void(0)">Previous</a>
+      <a class="page-link active" href="javascript:void(0)">1</a>
+      <a class="page-link" href="javascript:void(0)">2</a>
+      <a class="page-link" href="javascript:void(0)">...</a>
+      <a class="page-link" href="javascript:void(0)">Next</a>
+      <a class="page-link" href="javascript:void(0)">Last</a>
+    </div>
+  </div>
+</section>

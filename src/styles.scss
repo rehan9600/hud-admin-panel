@@ -1,1 +1,85 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+	box-sizing: border-box;
+}
+
+:root {
+	--bg: #0b1120;
+	--bg-secondary: #0f172a;
+	--panel: rgba(17, 24, 39, 0.95);
+	--surface: rgba(15, 23, 42, 0.8);
+	--text: #e2e8f0;
+	--muted: #94a3b8;
+	--muted-2: #64748b;
+	--accent: #38bdf8;
+	--border: rgba(255, 255, 255, 0.06);
+	--border-strong: rgba(255, 255, 255, 0.1);
+	--shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+	--pill: rgba(255, 255, 255, 0.08);
+	--pill-hover: rgba(255, 255, 255, 0.18);
+}
+
+body.theme-light {
+	--bg: #f1f5f9;
+	--bg-secondary: #ffffff;
+	--panel: rgba(255, 255, 255, 0.9);
+	--surface: #ffffff;
+	--text: #0f172a;
+	--muted: #475569;
+	--muted-2: #64748b;
+	--accent: #2563eb;
+	--border: rgba(148, 163, 184, 0.35);
+	--border-strong: rgba(148, 163, 184, 0.55);
+	--shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+	--pill: rgba(15, 23, 42, 0.08);
+	--pill-hover: rgba(15, 23, 42, 0.12);
+}
+
+html,
+body {
+	height: 100%;
+	background: radial-gradient(circle at top, rgba(56, 189, 248, 0.12), transparent 45%), var(--bg);
+	color: var(--text);
+	font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+}
+
+.btn-default {
+	background: var(--pill);
+	border: 1px solid var(--border-strong);
+	color: var(--text);
+	border-radius: 10px;
+	padding: 0.35rem 0.8rem;
+	margin-left: 0.4rem;
+}
+
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+	background: var(--pill);
+	border: 1px solid var(--border-strong);
+	color: var(--text);
+	border-radius: 8px;
+}
+
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+	color: var(--muted) !important;
+}
+
+.dataTables_wrapper .pagination .page-link {
+	background: var(--pill);
+	border: 1px solid var(--border-strong);
+	color: var(--text);
+}
+
+.dataTables_wrapper .pagination .page-item.active .page-link {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--bg);
+}

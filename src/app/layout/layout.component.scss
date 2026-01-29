@@ -1,0 +1,44 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.app-shell {
+  display: flex;
+  min-height: calc(100vh - 72px);
+}
+
+
+.app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 72px);
+}
+
+.floating-top {
+  position: fixed;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow);
+  z-index: 1050;
+}
+
+.floating-top {
+  bottom: 36px;
+}
+
+
+@media (max-width: 992px) {
+  .app-shell {
+    position: relative;
+  }
+}
