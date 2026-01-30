@@ -1,10 +1,10 @@
 .dashboard {
-  padding: 2rem;
+  padding: 2.25rem 2rem 2.5rem;
 }
 
 .page-header h1 {
-  font-size: 1.6rem;
-  letter-spacing: 0.35rem;
+  font-size: 1.7rem;
+  letter-spacing: 0.4rem;
   text-transform: uppercase;
   margin: 0;
   color: var(--text);
@@ -13,7 +13,7 @@
 .page-subtitle {
   color: var(--muted-2);
   margin-top: 0.35rem;
-  letter-spacing: 0.2rem;
+  letter-spacing: 0.25rem;
   text-transform: uppercase;
   font-size: 0.75rem;
 }
@@ -24,28 +24,54 @@
 }
 
 .hud-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
+  background: linear-gradient(180deg, rgba(18, 26, 42, 0.9), rgba(12, 18, 30, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 18px 38px rgba(5, 8, 14, 0.45);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.hud-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.hud-card::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(90, 200, 255, 0.05), rgba(124, 107, 255, 0.02));
+  opacity: 0.85;
+  pointer-events: none;
 }
 
 .hud-card .card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   background: transparent;
   color: var(--text);
   text-transform: uppercase;
   font-size: 0.8rem;
-  letter-spacing: 0.2rem;
-  padding: 1.25rem 1.5rem 0.85rem;
+  letter-spacing: 0.22rem;
+  padding: 1.05rem 1.35rem 0.85rem;
 }
 
 .hud-card .card-body {
-  padding: 1.5rem;
+  padding: 1.25rem 1.35rem 1.35rem;
   color: var(--text);
+}
+
+.stat-card .card-body {
+  min-height: 208px;
 }
 
 .stat-card .stat-top {
@@ -55,14 +81,14 @@
 }
 
 .stat-value {
-  font-size: 2rem;
+  font-size: 2.05rem;
   font-weight: 600;
   color: var(--text);
 }
 
 .stat-title {
   font-size: 0.75rem;
-  letter-spacing: 0.2rem;
+  letter-spacing: 0.22rem;
   text-transform: uppercase;
   color: var(--muted-2);
 }
@@ -70,6 +96,7 @@
 .stat-icon {
   font-size: 1.4rem;
   color: var(--accent);
+  text-shadow: 0 0 12px rgba(90, 200, 255, 0.5);
 }
 
 .stat-delta {
@@ -101,7 +128,7 @@
 }
 
 .chart-lg {
-  height: 240px;
+  height: 260px;
   margin-top: 1.5rem;
 }
 
@@ -118,22 +145,23 @@
 }
 
 .world-map {
-  height: 220px;
+  height: 235px;
   margin-bottom: 1rem;
 }
 
 .table-dark {
   --bs-table-bg: transparent;
-  --bs-table-border-color: var(--border);
+  --bs-table-border-color: rgba(255, 255, 255, 0.08);
   color: var(--text);
 }
 
 .usage-card .card-body {
   text-align: center;
+  min-height: 330px;
 }
 
 .usage-chart {
-  height: 170px;
+  height: 180px;
   margin-bottom: 0.75rem;
 }
 
@@ -169,7 +197,7 @@
 }
 
 .source-chart {
-  height: 240px;
+  height: 260px;
 }
 
 .source-list {
@@ -197,7 +225,7 @@
   gap: 1rem;
   align-items: center;
   padding: 0.85rem 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .product-row:last-child {
@@ -213,6 +241,7 @@
   place-items: center;
   font-weight: 600;
   color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .details .sku {
@@ -246,7 +275,7 @@
   align-items: center;
   gap: 1rem;
   padding: 0.85rem 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .activity-item:last-child {
@@ -257,10 +286,11 @@
   width: 36px;
   height: 36px;
   border-radius: 12px;
-  background: var(--pill);
+  background: rgba(90, 200, 255, 0.12);
   display: grid;
   place-items: center;
   color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(90, 200, 255, 0.2);
 }
 
 .activity-item .title {
