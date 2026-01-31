@@ -1,40 +1,40 @@
 <header class="app-header">
   <div class="header-inner">
-    <button class="icon-btn sidebar-toggle" type="button" aria-label="Toggle sidebar" (click)="toggleSidebar.emit()">
+    <button class="icon-btn sidebar-toggle me-3" type="button" aria-label="Toggle sidebar" (click)="toggleSidebar.emit()">
       <i class="fa-solid fa-bars"></i>
     </button>
 
-    <a class="brand" href="javascript:void(0)">
+    <a class="brand d-flex align-items-center" href="javascript:void(0)">
       <span class="brand-icon">H</span>
-      <span class="brand-text">HUD ADMIN</span>
+      <span class="brand-text ms-2">HUD Admin</span>
     </a>
 
-    <div class="header-search">
-      <i class="fa-solid fa-magnifying-glass"></i>
+    <div class="header-search ms-4 flex-grow-1">
+      <i class="fa-solid fa-magnifying-glass me-2"></i>
       <input type="text" placeholder="Search..." />
     </div>
 
-    <div class="header-actions">
-      <button class="icon-btn" type="button" aria-label="Theme" (click)="toggleTheme.emit()">
+    <div class="header-actions d-flex align-items-center ms-4">
+      <button class="icon-btn me-2" type="button" aria-label="Theme" (click)="toggleTheme.emit()">
         <i class="fa-regular fa-sun"></i>
       </button>
 
-      <div class="dropdown">
-        <button class="icon-btn" data-bs-toggle="dropdown" type="button" aria-label="Notifications">
+      <div class="dropdown me-2">
+        <button class="icon-btn position-relative" data-bs-toggle="dropdown" type="button" aria-label="Notifications">
           <i class="fa-regular fa-bell"></i>
           <span class="badge-dot"></span>
         </button>
         <div class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
           <div class="dropdown-header">Notifications</div>
-          <a class="dropdown-item" href="javascript:void(0)">
-            <span class="icon"><i class="fa-solid fa-circle"></i></span>
+          <a class="dropdown-item d-flex align-items-center" href="javascript:void(0)">
+            <span class="icon me-2"><i class="fa-solid fa-circle"></i></span>
             <div>
               <div class="title">Server rebooted</div>
               <div class="time">3 minutes ago</div>
             </div>
           </a>
-          <a class="dropdown-item" href="javascript:void(0)">
-            <span class="icon"><i class="fa-solid fa-circle"></i></span>
+          <a class="dropdown-item d-flex align-items-center" href="javascript:void(0)">
+            <span class="icon me-2"><i class="fa-solid fa-circle"></i></span>
             <div>
               <div class="title">New user registered</div>
               <div class="time">10 minutes ago</div>
@@ -47,13 +47,13 @@
       </div>
 
       <div class="dropdown">
-        <button class="user-btn" data-bs-toggle="dropdown" type="button">
-          <span class="avatar">H</span>
-          <span class="user-info">
+        <button class="user-btn d-flex align-items-center" data-bs-toggle="dropdown" type="button">
+          <span class="avatar me-2">H</span>
+          <span class="user-info text-start">
             <span class="name">Profile</span>
             <span class="email">username@account.com</span>
           </span>
-          <i class="fa-solid fa-angle-down"></i>
+          <i class="fa-solid fa-angle-down ms-2"></i>
         </button>
         <div class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
           <a class="dropdown-item" href="javascript:void(0)">Profile</a>

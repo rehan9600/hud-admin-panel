@@ -1,3 +1,30 @@
+
+
+interface StatCard {
+  title: string;
+  value: string;
+  delta: string;
+  meta: { icon: string; text: string; style?: 'solid' | 'brands' }[];
+  icon: string;
+  chartType: 'bar' | 'line' | 'donut';
+}
+
+interface CountryTraffic {
+  country: string;
+  visits: string;
+  percent: string;
+}
+
+interface ProductRow {
+  rank: number;
+  sku: string;
+  name: string;
+  price: string;
+  qty: number;
+  revenue: string;
+  profit: string;
+  trend: string;
+}
 import { AfterViewInit, Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import ApexCharts, { type ApexOptions } from 'apexcharts';
@@ -55,6 +82,58 @@ interface UsageCard {
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent implements AfterViewInit, OnDestroy {
+  settingsPanelOpen = false;
+
+  toggleSettingsPanel() {
+    this.settingsPanelOpen = !this.settingsPanelOpen;
+  }
+  // Helper to get CSS variable with fallback
+  private getCssVar(styles: CSSStyleDeclaration, name: string, fallback: string): string {
+    const value = styles.getPropertyValue(name).trim();
+    return value || fallback;
+  }
+
+  // Helper to convert color to rgb string
+  private colorToRgb(value: string): string {
+    const normalized = value.trim();
+    if (normalized.startsWith('rgb')) {
+      const match = normalized.match(/rgba?\(([^)]+)\)/i);
+      if (match) {
+        return match[1].split(',').slice(0, 3).map((val) => val.trim()).join(',');
+      }
+    }
+    if (normalized.startsWith('#')) {
+      const hex = normalized.replace('#', '');
+      const fullHex = hex.length === 3 ? hex.split('').map((c) => `${c}${c}`).join('') : hex;
+      const bigint = parseInt(fullHex, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `${r},${g},${b}`;
+    }
+    return '255,255,255';
+  }
+  // HUD Settings Panel State
+  currentTheme: 'dark' | 'light' = 'dark';
+  direction: 'ltr' | 'rtl' = 'ltr';
+  themeColors: string[] = [
+    '#e573c0', '#ff6b6b', '#ffd93b', '#6bcf63',
+    '#38bdf8', '#4f8cff', '#b197fc', '#ced4da'
+  ];
+  currentColor: string = this.themeColors[4];
+  themeCovers: string[] = [
+    '/assets/hud/images/cover/cover-thumb-1.jpg',
+    '/assets/hud/images/cover/cover-thumb-2.jpg',
+    '/assets/hud/images/cover/cover-thumb-3.jpg',
+    '/assets/hud/images/cover/cover-thumb-4.jpg',
+    '/assets/hud/images/cover/cover-thumb-5.jpg',
+    '/assets/hud/images/cover/cover-thumb-6.jpg',
+    '/assets/hud/images/cover/cover-thumb-7.jpg',
+    '/assets/hud/images/cover/cover-thumb-8.jpg',
+    '/assets/hud/images/cover/cover-thumb-9.jpg'
+  ];
+  currentCover: string = this.themeCovers[0];
+
   statCards: StatCard[] = [
     {
       title: 'STORE SALES',
@@ -209,7 +288,55 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   private map: any | null = null;
   private readonly subscriptions = new Subscription();
 
-  constructor(private readonly themeService: ThemeService) {}
+  constructor(private readonly themeService: ThemeService) {
+    // Load from localStorage if available
+    const savedTheme = localStorage.getItem('hud-theme-mode');
+    if (savedTheme === 'light' || savedTheme === 'dark') this.currentTheme = savedTheme;
+    const savedDir = localStorage.getItem('hud-theme-dir');
+    if (savedDir === 'rtl' || savedDir === 'ltr') this.direction = savedDir;
+    const savedColor = localStorage.getItem('hud-theme-color');
+    if (savedColor && this.themeColors.includes(savedColor)) this.currentColor = savedColor;
+    const savedCover = localStorage.getItem('hud-theme-cover');
+    if (savedCover && this.themeCovers.includes(savedCover)) this.currentCover = savedCover;
+    this.applyThemeSettings();
+  }
+
+  setTheme(theme: 'dark' | 'light') {
+    this.currentTheme = theme;
+    localStorage.setItem('hud-theme-mode', theme);
+    this.applyThemeSettings();
+  }
+
+  setDirection(dir: 'ltr' | 'rtl') {
+    this.direction = dir;
+    localStorage.setItem('hud-theme-dir', dir);
+    document.body.dir = dir;
+  }
+
+  setThemeColor(color: string) {
+    this.currentColor = color;
+    localStorage.setItem('hud-theme-color', color);
+    document.documentElement.style.setProperty('--accent', color);
+  }
+
+  setThemeCover(cover: string) {
+    this.currentCover = cover;
+    localStorage.setItem('hud-theme-cover', cover);
+    document.body.style.backgroundImage = `url('${cover}')`;
+    document.body.style.backgroundSize = 'cover';
+    document.body.style.backgroundRepeat = 'no-repeat';
+    document.body.style.backgroundPosition = 'center';
+  }
+
+  private applyThemeSettings() {
+    document.body.classList.toggle('theme-light', this.currentTheme === 'light');
+    document.body.dir = this.direction;
+    document.documentElement.style.setProperty('--accent', this.currentColor);
+    document.body.style.backgroundImage = `url('${this.currentCover}')`;
+    document.body.style.backgroundSize = 'cover';
+    document.body.style.backgroundRepeat = 'no-repeat';
+    document.body.style.backgroundPosition = 'center';
+  }
 
   ngAfterViewInit(): void {
     this.renderDashboard();
@@ -690,30 +817,4 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     return Array.from({ length }, () => Math.floor(Math.random() * 60) + 30);
   }
 
-  private getCssVar(styles: CSSStyleDeclaration, name: string, fallback: string): string {
-    const value = styles.getPropertyValue(name).trim();
-    return value || fallback;
-  }
-
-  private colorToRgb(value: string): string {
-    const normalized = value.trim();
-    if (normalized.startsWith('rgb')) {
-      const match = normalized.match(/rgba?\(([^)]+)\)/i);
-      if (match) {
-        return match[1].split(',').slice(0, 3).map((val) => val.trim()).join(',');
-      }
-    }
-
-    if (normalized.startsWith('#')) {
-      const hex = normalized.replace('#', '');
-      const fullHex = hex.length === 3 ? hex.split('').map((c) => `${c}${c}`).join('') : hex;
-      const bigint = parseInt(fullHex, 16);
-      const r = (bigint >> 16) & 255;
-      const g = (bigint >> 8) & 255;
-      const b = bigint & 255;
-      return `${r},${g},${b}`;
-    }
-
-    return '255,255,255';
-  }
 }
