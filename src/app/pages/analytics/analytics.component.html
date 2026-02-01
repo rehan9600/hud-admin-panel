@@ -1,0 +1,172 @@
+<div class="analytics-dashboard">
+    <div class="analytics-header">
+        <div class="header-title">
+            <span class="main-title"><i class="fa fa-chart-bar"></i> Analytics</span>
+            <span class="subtitle">stats, overview & performance</span>
+        </div>
+        <div class="header-controls">
+            <div class="date-dropdown">
+                <mat-form-field appearance="fill" class="date-picker-field">
+                    <mat-label>Date</mat-label>
+                    <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" />
+                    <mat-datepicker-toggle matSuffix [for]="picker">
+                        <i class="fa fa-calendar-alt"></i>
+                    </mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+                <span class="complaint-to-date-label"><strong class="compare-label">Complaint To Date:</strong> {{
+                    selectedDate | date: 'dd MMM yyyy' }}</span>
+            </div>
+        </div>
+    </div>
+    <div class="analytics-grid">
+        <!-- Pixel-perfect desktop-style analytics cards start -->
+        <!-- Top row: 4 cards -->
+        <div class="analytics-card sales-card">
+            <div class="card-corner card-corner-tl"></div>
+            <div class="card-corner card-corner-tr"></div>
+            <div class="card-corner card-corner-bl"></div>
+            <div class="card-corner card-corner-br"></div>
+            <div class="card-header">
+                <span class="card-title">Total sales</span>
+                <a href="#" class="view-report">View report</a>
+                <span class="card-change up">+5%</span>
+            </div>
+            <div class="card-value">$821.50</div>
+            <div class="card-subtitle">SALES OVER TIME</div>
+            <div class="card-chart">
+                <apx-chart [series]="salesChartOptions.series!" [chart]="salesChartOptions.chart!"
+                    [xaxis]="salesChartOptions.xaxis!" [dataLabels]="salesChartOptions.dataLabels!"
+                    [stroke]="salesChartOptions.stroke!" [grid]="salesChartOptions.grid!"
+                    [legend]="salesChartOptions.legend!" [tooltip]="salesChartOptions.tooltip!"
+                    [fill]="salesChartOptions.fill!" [yaxis]="salesChartOptions.yaxis!"></apx-chart>
+            </div>
+        </div>
+        <div class="analytics-card sessions-card">
+                        <div class="card-corner card-corner-tl"></div>
+                        <div class="card-corner card-corner-tr"></div>
+                        <div class="card-corner card-corner-bl"></div>
+                        <div class="card-corner card-corner-br"></div>
+            <div class="card-header">
+                <span class="card-title">Online store sessions</span>
+                <a href="#" class="view-report">View report</a>
+                <span class="card-change down">-2.5%</span>
+            </div>
+            <div class="card-value">39</div>
+            <div class="card-subtitle">Visitors <span class="card-value-small">2</span> <span class="card-change down">-50%</span></div>
+            <div class="card-subtitle">SESSIONS OVER TIME</div>
+            <div class="card-chart">
+                <apx-chart [series]="sessionsChartOptions.series!" [chart]="sessionsChartOptions.chart!"
+                    [xaxis]="sessionsChartOptions.xaxis!" [dataLabels]="sessionsChartOptions.dataLabels!"
+                    [stroke]="sessionsChartOptions.stroke!" [grid]="sessionsChartOptions.grid!"
+                    [legend]="sessionsChartOptions.legend!" [tooltip]="sessionsChartOptions.tooltip!"
+                    [fill]="sessionsChartOptions.fill!" [yaxis]="sessionsChartOptions.yaxis!"></apx-chart>
+            </div>
+        </div>
+        <div class="analytics-card top-products-card">
+                        <div class="card-corner card-corner-tl"></div>
+                        <div class="card-corner card-corner-tr"></div>
+                        <div class="card-corner card-corner-bl"></div>
+                        <div class="card-corner card-corner-br"></div>
+            <div class="card-header">
+                <span class="card-title">Top product by units sold</span>
+            </div>
+            <table class="products-table">
+                <tbody>
+                    <tr>
+                        <td>iPhone 11 Pro Max</td>
+                        <td>329</td>
+                        <td class="up">+25%</td>
+                    </tr>
+                    <tr>
+                        <td>iPad Pro</td>
+                        <td>219</td>
+                        <td class="down">-5.2%</td>
+                    </tr>
+                    <tr>
+                        <td>Macbook Pro</td>
+                        <td>125</td>
+                        <td class="up">+2.3%</td>
+                    </tr>
+                    <tr>
+                        <td>iPhone SE 2</td>
+                        <td>92</td>
+                        <td class="up">+4.9%</td>
+                    </tr>
+                    <tr>
+                        <td>Apple pencil</td>
+                        <td>52</td>
+                        <td class="up">+25%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="analytics-card customer-rate-card">
+                        <div class="card-corner card-corner-tl"></div>
+                        <div class="card-corner card-corner-tr"></div>
+                        <div class="card-corner card-corner-bl"></div>
+                        <div class="card-corner card-corner-br"></div>
+            <div class="card-header">
+                <span class="card-title">Returning customer rate</span>
+                <span class="card-change down">-7%</span>
+            </div>
+            <div class="card-value">52.85%</div>
+            <div class="card-subtitle">CUSTOMERS</div>
+            <div class="card-chart">
+                <apx-chart [series]="trafficChartOptions.series!" [chart]="trafficChartOptions.chart!"
+                    [labels]="trafficChartOptions.labels!" [legend]="trafficChartOptions.legend!"
+                    [tooltip]="trafficChartOptions.tooltip!" [fill]="trafficChartOptions.fill!"></apx-chart>
+            </div>
+        </div>
+        <!-- Bottom row: 2 cards -->
+        <div class="analytics-card conversion-card wide">
+                        <div class="card-corner card-corner-tl"></div>
+                        <div class="card-corner card-corner-tr"></div>
+                        <div class="card-corner card-corner-bl"></div>
+                        <div class="card-corner card-corner-br"></div>
+            <div class="card-header">
+                <span class="card-title">Conversion rate</span>
+                <a href="#" class="view-report">View report</a>
+                <span class="card-change up">+83%</span>
+            </div>
+            <div class="card-value">5.29%</div>
+            <div class="card-subtitle">CONVERSION FUNNEL</div>
+            <div class="conversion-funnel">
+                <div><span>Added to cart</span> <span class="card-value-small">25.28%</span> <span class="card-change down">-5%</span></div>
+                <div class="funnel-sublabel">55 session</div>
+                <div><span>Reached checkout</span> <span class="card-value-small">15.28%</span> <span class="card-change up">+82%</span></div>
+                <div class="funnel-sublabel">25 session</div>
+                <div><span>Sessions converted</span> <span class="card-value-small">5.28%</span> <span class="card-change up">+5.28%</span></div>
+                <div class="funnel-sublabel">5 session</div>
+            </div>
+            <div class="card-chart">
+                <apx-chart [series]="conversionChartOptions.series!" [chart]="conversionChartOptions.chart!"
+                    [xaxis]="conversionChartOptions.xaxis!" [dataLabels]="conversionChartOptions.dataLabels!"
+                    [stroke]="conversionChartOptions.stroke!" [grid]="conversionChartOptions.grid!"
+                    [legend]="conversionChartOptions.legend!" [tooltip]="conversionChartOptions.tooltip!"
+                    [fill]="conversionChartOptions.fill!" [yaxis]="conversionChartOptions.yaxis!"></apx-chart>
+            </div>
+        </div>
+        <div class="analytics-card avg-order-card wide">
+                        <div class="card-corner card-corner-tl"></div>
+                        <div class="card-corner card-corner-tr"></div>
+                        <div class="card-corner card-corner-bl"></div>
+                        <div class="card-corner card-corner-br"></div>
+            <div class="card-header">
+                <span class="card-title">Average order value</span>
+                <a href="#" class="view-report">View report</a>
+                <span class="card-change down">-3.2%</span>
+            </div>
+            <div class="card-value">$35.12</div>
+            <div class="card-subtitle">ORDERS BY TIME</div>
+            <div class="card-chart">
+                <apx-chart [series]="avgOrderChartOptions.series!" [chart]="avgOrderChartOptions.chart!"
+                    [xaxis]="avgOrderChartOptions.xaxis!" [dataLabels]="avgOrderChartOptions.dataLabels!"
+                    [stroke]="avgOrderChartOptions.stroke!" [grid]="avgOrderChartOptions.grid!"
+                    [legend]="avgOrderChartOptions.legend!" [tooltip]="avgOrderChartOptions.tooltip!"
+                    [fill]="avgOrderChartOptions.fill!" [yaxis]="avgOrderChartOptions.yaxis!"></apx-chart>
+            </div>
+        </div>
+        <!-- Pixel-perfect desktop-style analytics cards end -->
+    </div>
+</div>

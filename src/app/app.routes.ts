@@ -1,8 +1,10 @@
 import { Routes } from '@angular/router';
 import { LayoutComponent } from './layout/layout.component';
+
 import { TablePluginsComponent } from './pages/table-plugins/table-plugins.component';
 import { PlaceholderComponent } from './pages/placeholder/placeholder.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { AnalyticsComponent } from './pages/analytics/analytics.component';
 
 export const routes: Routes = [
 	{
@@ -12,7 +14,7 @@ export const routes: Routes = [
 			{ path: '', redirectTo: 'dashboard', pathMatch: 'full' },
 			{ path: 'dashboard', component: DashboardComponent },
 			{ path: 'table-plugins', component: TablePluginsComponent },
-			{ path: 'analytics', component: PlaceholderComponent, data: { title: 'Analytics', subtitle: 'Analytics insights page.' } },
+			{ path: 'analytics', component: AnalyticsComponent, data: { title: 'Analytics', subtitle: 'Analytics insights page.' } },
 			{ path: 'table-elements', component: PlaceholderComponent, data: { title: 'Table Elements', subtitle: 'Table elements page.' } },
 			{ path: 'widgets', component: PlaceholderComponent, data: { title: 'Widgets', subtitle: 'Widgets page.' } },
 			{ path: 'ui-kits', component: PlaceholderComponent, data: { title: 'UI Kits', subtitle: 'UI kits page.' } },

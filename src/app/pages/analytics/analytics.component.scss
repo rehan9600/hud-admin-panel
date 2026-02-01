@@ -1,0 +1,909 @@
+.card-corner {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    z-index: 2;
+}
+.card-corner-tl {
+    top: 0;
+    left: 0;
+    border-top: 2px solid #36ffa8;
+    border-left: 2px solid #36ffa8;
+    border-top-left-radius: 10px;
+}
+.card-corner-tr {
+    top: 0;
+    right: 0;
+    border-top: 2px solid #36ffa8;
+    border-right: 2px solid #36ffa8;
+    border-top-right-radius: 10px;
+}
+.card-corner-bl {
+    bottom: 0;
+    left: 0;
+    border-bottom: 2px solid #36ffa8;
+    border-left: 2px solid #36ffa8;
+    border-bottom-left-radius: 10px;
+}
+.card-corner-br {
+    bottom: 0;
+    right: 0;
+    border-bottom: 2px solid #36ffa8;
+    border-right: 2px solid #36ffa8;
+    border-bottom-right-radius: 10px;
+}
+.sales-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.card-header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.sales-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.2rem;
+    margin-top: 0.1rem;
+}
+
+.card-change.up {
+    color: #36ffa8;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.card-change.down {
+    color: #ff5b5b;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.view-report {
+    color: #7fa1c7;
+    font-size: 1rem;
+    text-decoration: none;
+    font-weight: 400;
+    margin-bottom: 0.1rem;
+}
+
+.card-title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #eaf6ff;
+    letter-spacing: 0.1px;
+}
+
+.card-corner {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    z-index: 2;
+}
+
+.card-corner-tl {
+    top: 0;
+    left: 0;
+    border-top: 2px solid #7fffd4;
+    border-left: 2px solid #7fffd4;
+    border-top-left-radius: 10px;
+}
+
+.card-corner-tr {
+    top: 0;
+    right: 0;
+    border-top: 2px solid #7fffd4;
+    border-right: 2px solid #7fffd4;
+    border-top-right-radius: 10px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.analytics-grid {
+    background: rgba(34, 45, 63, 0.92);
+    border-radius: 18px;
+    border: 1.5px solid #7fffd4;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    padding: 28px 24px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 320px;
+    position: relative;
+    transition: box-shadow 0.2s;
+}
+
+.analytics-card.wide {
+    grid-column: span 1;
+}
+
+.card-header {
+    display: flex;
+.analytics-card {
+    background: linear-gradient(135deg, rgba(34,45,63,0.98) 80%, rgba(44,62,80,0.92) 100%);
+    backdrop-filter: blur(16px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.37);
+    border: 2px solid #223d3f;
+    padding: 36px 30px 24px 30px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 370px;
+    height: 370px;
+    max-width: 100%;
+    position: relative;
+    transition: box-shadow 0.2s;
+}
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+}
+
+.view-report {
+    color: #7fffd4;
+    font-size: 1em;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    margin-top: 2px;
+}
+
+.view-report:hover {
+    color: #fff;
+}
+
+.card-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 2px;
+}
+
+.card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.card-change.up {
+    color: #7fffd4;
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.card-change.down {
+    color: #ff5b5b;
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.card-subtitle {
+    font-size: 0.85rem;
+    color: #7fa1c7;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.card-chart {
+    flex: 1;
+    min-height: 160px;
+    margin-top: 10px;
+    border-radius: 10px;
+    background: rgba(44, 62, 80, 0.18);
+    padding: 8px;
+}
+
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.products-table td {
+    font-size: 1rem;
+    color: #eaf6ff;
+    padding: 6px 0;
+    text-align: left;
+}
+
+.products-table td.up {
+    color: #7fffd4;
+    font-weight: 600;
+}
+
+.products-table td.down {
+    color: #ff5b5b;
+    font-weight: 600;
+}
+
+.products-table tr {
+    border-bottom: 1px solid #2e3c4d;
+}
+
+.products-table tr:last-child {
+    border-bottom: none;
+}
+
+.conversion-funnel {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #eaf6ff;
+}
+
+.conversion-funnel div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2px;
+}
+
+.funnel-sublabel {
+    font-size: 0.85rem;
+    color: #7fa1c7;
+    margin-left: 8px;
+}
+
+.analytics-card {
+    background: rgba(34, 45, 63, 0.92);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1.5px solid #2e3c4d;
+    padding: 28px 24px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 320px;
+    position: relative;
+    transition: box-shadow 0.2s;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.card-icon {
+    background: #23263a;
+    border-radius: 12px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    color: #7fffd4;
+    box-shadow: 0 2px 8px 0 rgba(31, 38, 135, 0.10);
+}
+
+.card-header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+}
+
+.view-report {
+    color: #7fffd4;
+    font-size: 1em;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    margin-top: 2px;
+}
+
+.view-report:hover {
+    color: #fff;
+}
+
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.card-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 2px;
+}
+
+.card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.card-change.up {
+    color: #7fffd4;
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.card-change.down {
+    color: #ff5b5b;
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.card-subtitle {
+    font-size: 0.85rem;
+    color: #7fa1c7;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.card-chart {
+    flex: 1;
+    min-height: 160px;
+    margin-top: 10px;
+    border-radius: 10px;
+    background: rgba(44, 62, 80, 0.18);
+    padding: 8px;
+}
+
+.mat-calendar-body-cell-content {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 auto !important;
+    font-size: 1.22rem !important;
+    font-weight: 800 !important;
+    border-radius: 12px !important;
+    background: transparent !important;
+    color: inherit !important;
+    box-shadow: 0 1px 4px 0 rgba(31, 38, 135, 0.10) !important;
+    letter-spacing: 0.5px !important;
+    transition: background 0.18s, color 0.18s;
+}
+
+.mat-calendar-body-selected .mat-calendar-body-cell-content {
+    background: #7fffd4 !important;
+    color: #16222c !important;
+    font-weight: 900 !important;
+    box-shadow: 0 2px 8px 0 rgba(31, 38, 135, 0.18) !important;
+}
+
+.mat-calendar-body-today:not(.mat-calendar-body-selected) .mat-calendar-body-cell-content {
+    border: 2px solid #7fffd4 !important;
+    color: #7fffd4 !important;
+    background: transparent !important;
+    font-weight: 900 !important;
+}
+
+.mat-calendar-body-cell {
+    padding: 3px 0 !important;
+}
+
+.mat-calendar-body-cell-content {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    margin: 0 auto !important;
+    font-size: 1.18rem !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+    transition: background 0.18s, color 0.18s;
+}
+
+.mat-calendar-body-selected .mat-calendar-body-cell-content {
+    background: #7fffd4 !important;
+    color: #16222c !important;
+}
+
+.mat-calendar-body-today:not(.mat-calendar-body-selected) .mat-calendar-body-cell-content {
+    border: 2px solid #7fffd4 !important;
+    color: #7fffd4 !important;
+    background: transparent !important;
+}
+
+.mat-calendar-body-cell {
+    padding: 2px 0 !important;
+}
+
+.mat-calendar-body-cell-content {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 auto !important;
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: background 0.18s, color 0.18s;
+}
+
+.mat-calendar-body-cell {
+    padding: 2px 0 !important;
+}
+
+// Dynamic date color for Material datepicker based on theme
+body.dark-mode .mat-calendar-body-cell-content,
+body.dark-mode .mat-calendar-table-header,
+body.dark-mode .mat-calendar {
+    color: #fff !important;
+}
+
+body.light-mode .mat-calendar-body-cell-content,
+body.light-mode .mat-calendar-table-header,
+body.light-mode .mat-calendar {
+    color: #222 !important;
+}
+
+// Custom styles for Angular Material Datepicker to match HUD Analytics design
+.date-picker-field {
+    min-width: 220px;
+    margin-right: 18px;
+
+    .mat-form-field-flex {
+        background: #1e2c3a;
+        border-radius: 8px;
+        color: #7fffd4;
+        font-size: 1rem;
+        font-weight: 500;
+        padding: 0 12px;
+        height: 44px;
+        align-items: center;
+    }
+
+    .mat-form-field-label {
+        color: #7fa1c7 !important;
+        font-weight: 500;
+        font-size: 1rem;
+    }
+
+    .mat-input-element {
+        color: #fff;
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 8px 0;
+    }
+
+    .mat-datepicker-toggle {
+        color: #7fffd4;
+    }
+
+    .mat-icon {
+        color: #7fffd4;
+        font-size: 1.3em;
+    }
+}
+
+// Datepicker popup panel
+.mat-datepicker-content {
+    background: #23263a !important;
+    color: #eaf6ff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37) !important;
+    border: 1.5px solid #2e3c4d !important;
+}
+
+.mat-calendar {
+    background: transparent !important;
+    color: #eaf6ff !important;
+}
+
+.mat-calendar-table-header {
+    color: #7fa1c7 !important;
+    font-weight: 600;
+}
+
+.mat-calendar-body-cell-content {
+    color: #eaf6ff !important;
+    background: transparent !important;
+    border-radius: 6px !important;
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+}
+
+.mat-calendar-body-selected {
+    background: #7fffd4 !important;
+    color: #16222c !important;
+}
+
+.mat-calendar-body-today:not(.mat-calendar-body-selected) {
+    border: 1.5px solid #7fffd4 !important;
+    background: transparent !important;
+    color: #7fffd4 !important;
+}
+
+.mat-calendar-arrow {
+    color: #7fffd4 !important;
+}
+
+.mat-calendar-period-button {
+    color: #7fffd4 !important;
+    font-weight: 600 !important;
+}
+
+.date-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.date-btn {
+    background: #1e2c3a;
+    color: #7fffd4;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.date-btn-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.date-btn-label {
+    font-weight: 600;
+    color: #fff;
+    margin-left: 4px;
+}
+
+.date-btn-date {
+    margin-left: 12px;
+    color: #7fa1c7;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.date-btn i.fa-chevron-down {
+    margin-left: 6px;
+    font-size: 1.1em;
+}
+
+.date-dropdown-menu {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background: #23263a;
+    border: 1px solid #2e3c4d;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    z-index: 10;
+    padding: 12px 0;
+    min-width: 180px;
+}
+
+.date-dropdown-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.date-dropdown-menu li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    color: #eaf6ff;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.18s;
+}
+
+.date-dropdown-menu li:hover {
+    background: #1e2c3a;
+    color: #7fffd4;
+}
+
+.compare-label {
+    color: #7fa1c7;
+    font-size: 1rem;
+    margin-left: 18px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+.date-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background: #23263a;
+    border: 1px solid #2e3c4d;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    z-index: 10;
+    padding: 12px;
+}
+
+// Pixel-perfect HUD Analytics Dashboard styles
+.analytics-dashboard {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #16222c url('/assets/hud/images/cover/cover-thumb-1.jpg') center/cover no-repeat;
+    color: #eaf6ff;
+    min-height: 100vh;
+    padding: 40px 32px;
+}
+
+.analytics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+}
+
+.header-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.main-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #7fa1c7;
+    font-weight: 400;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.date-btn {
+    background: #1e2c3a;
+    color: #7fffd4;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.date-btn i {
+    font-size: 1.1em;
+}
+
+.compare-label {
+    color: #7fa1c7;
+    font-size: 1rem;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.analytics-card {
+    background: rgba(34, 45, 63, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1.5px solid #2e3c4d;
+    padding: 32px 28px 22px 28px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 320px;
+    position: relative;
+}
+
+.analytics-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.analytics-card .card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+}
+
+.analytics-card .view-report {
+    color: #7fffd4;
+    font-size: 1em;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.analytics-card .view-report:hover {
+    color: #fff;
+}
+
+.analytics-card .card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.analytics-card .card-change {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.analytics-card .card-change.up {
+    color: #7fffd4;
+}
+
+.analytics-card .card-change.down {
+    color: #ff5b5b;
+}
+
+.analytics-card .card-subtitle {
+    font-size: 0.85rem;
+    color: #7fa1c7;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.analytics-card .card-chart {
+    flex: 1;
+    min-height: 160px;
+    margin-top: 10px;
+    border-radius: 10px;
+    background: rgba(44, 62, 80, 0.18);
+    padding: 8px;
+}
+
+.analytics-card.wide {
+    grid-column: span 2;
+    min-height: 370px;
+    height: 370px;
+}
+
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.products-table th,
+.products-table td {
+    font-size: 1rem;
+    color: #eaf6ff;
+    padding: 6px 0;
+    text-align: left;
+}
+
+.products-table th {
+    font-weight: 600;
+    color: #7fa1c7;
+}
+
+.products-table td.up {
+    color: #7fffd4;
+    font-weight: 600;
+}
+
+.products-table td.down {
+    color: #ff5b5b;
+    font-weight: 600;
+}
+
+.conversion-funnel {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #eaf6ff;
+}
+
+.conversion-funnel div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2px;
+}
+
+.funnel-value {
+    color: #7fffd4;
+    font-weight: 600;
+}
+
+.chart-placeholder {
+    width: 100%;
+    height: 140px;
+    background: rgba(44, 62, 80, 0.18);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7fa1c7;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 1200px) {
+    .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+    }
+}
