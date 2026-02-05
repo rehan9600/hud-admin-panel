@@ -134,11 +134,11 @@
 .card-header {
     display: flex;
 .analytics-card {
-    background: linear-gradient(135deg, rgba(34,45,63,0.98) 80%, rgba(44,62,80,0.92) 100%);
+    background: var(--panel);
     backdrop-filter: blur(16px);
     border-radius: 20px;
-    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.37);
-    border: 2px solid #223d3f;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--border-strong);
     padding: 36px 30px 24px 30px;
     display: flex;
     flex-direction: column;

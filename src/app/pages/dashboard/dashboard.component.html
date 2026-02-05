@@ -8,12 +8,12 @@
     <div class="hud-settings-group">
       <div class="hud-settings-title">Display Mode</div>
       <div class="hud-settings-modes">
-        <div class="hud-settings-mode" [class.active]="currentTheme === 'dark'" (click)="setTheme('dark')">
-          <img src="/assets/hud/images/mode/dark.jpg" alt="Dark Mode" />
+        <div class="hud-settings-mode" [class.active]="currentTheme === 'dark'" (click)="setTheme('dark')" (contextmenu)="$event.preventDefault()">
+          <img src="/assets/hud/images/mode/dark.jpg" alt="Dark Mode" (contextmenu)="$event.preventDefault()" />
           <div class="hud-settings-mode-label">Dark</div>
         </div>
-        <div class="hud-settings-mode" [class.active]="currentTheme === 'light'" (click)="setTheme('light')">
-          <img src="/assets/hud/images/mode/light.jpg" alt="Light Mode" />
+        <div class="hud-settings-mode" [class.active]="currentTheme === 'light'" (click)="setTheme('light')" (contextmenu)="$event.preventDefault()">
+          <img src="/assets/hud/images/mode/light.jpg" alt="Light Mode" (contextmenu)="$event.preventDefault()" />
           <div class="hud-settings-mode-label">Light</div>
         </div>
       </div>
@@ -28,17 +28,15 @@
     <div class="hud-settings-group">
       <div class="hud-settings-title">Theme Color</div>
       <div class="hud-settings-colors">
-        <div *ngFor="let color of themeColors" class="hud-settings-color" [style.background]="color" [class.active]="color === currentColor" (click)="setThemeColor(color)">
-          <i *ngIf="color === currentColor" class="fa fa-check hud-settings-check"></i>
+        <div *ngFor="let color of themeColors" class="hud-settings-color" [style.background]="color" [class.active]="color === currentColor" (click)="setThemeColor(color)" (contextmenu)="$event.preventDefault()">
         </div>
       </div>
     </div>
     <div class="hud-settings-group">
       <div class="hud-settings-title">Theme Cover</div>
       <div class="hud-settings-covers">
-        <div *ngFor="let cover of themeCovers" class="hud-settings-cover" [class.active]="cover === currentCover" (click)="setThemeCover(cover)">
-          <img [src]="cover" alt="Cover" />
-          <i *ngIf="cover === currentCover" class="fa fa-check hud-settings-check"></i>
+        <div *ngFor="let cover of themeCovers" class="hud-settings-cover" [class.active]="cover === currentCover" (click)="setThemeCover(cover)" (contextmenu)="$event.preventDefault()">
+          <img [src]="cover" alt="Cover" (contextmenu)="$event.preventDefault()" />
         </div>
       </div>
     </div>

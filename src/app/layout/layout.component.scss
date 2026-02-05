@@ -15,6 +15,7 @@
   display: flex;
   flex-direction: column;
   min-height: calc(100vh - 72px);
+  padding-top: 72px; // Height of header
 }
 
 .floating-top {

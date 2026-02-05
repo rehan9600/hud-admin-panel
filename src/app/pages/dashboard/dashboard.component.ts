@@ -1,5 +1,3 @@
-
-
 interface StatCard {
   title: string;
   value: string;
@@ -82,6 +80,7 @@ interface UsageCard {
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent implements AfterViewInit, OnDestroy {
+  // ...existing code...
   settingsPanelOpen = false;
 
   toggleSettingsPanel() {
@@ -285,8 +284,9 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   ];
 
   private charts: ApexCharts[] = [];
-  private map: any | null = null;
-  private readonly subscriptions = new Subscription();
+  private themeSub?: Subscription;
+  private map: any;
+  private subscriptions = new Subscription();
 
   constructor(private readonly themeService: ThemeService) {
     // Load from localStorage if available
@@ -339,18 +339,39 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    // Prevent right-click context menu on settings images and swatches
+    const selectors = [
+      '.hud-settings-mode img',
+      '.hud-settings-color',
+      '.hud-settings-cover',
+      '.hud-settings-cover img'
+    ];
+    selectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        el.addEventListener('contextmenu', (e) => e.preventDefault());
+      });
+    });
+    // Dashboard logic
     this.renderDashboard();
     this.subscriptions.add(
       this.themeService.theme$.pipe(skip(1)).subscribe(() => {
         requestAnimationFrame(() => this.renderDashboard());
       })
     );
+    this.themeSub = this.themeService.theme$.subscribe(theme => {
+      this.destroyMap();
+      this.renderTrafficByCountryMap();
+    });
+    this.renderTrafficByCountryMap();
   }
 
   ngOnDestroy(): void {
     this.destroyCharts();
     this.destroyMap();
     this.subscriptions.unsubscribe();
+    if (this.themeSub) {
+      this.themeSub.unsubscribe();
+    }
   }
 
   private destroyCharts(): void {
@@ -817,4 +838,34 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     return Array.from({ length }, () => Math.floor(Math.random() * 60) + 30);
   }
 
+  private renderTrafficByCountryMap(): void {
+    const bodyStyles = getComputedStyle(document.body);
+    const theme = this.getCssVar(bodyStyles, '--accent', '#38bdf8');
+    const bodyColor = this.getCssVar(bodyStyles, '--text', '#e2e8f0');
+
+    this.map = new jsVectorMap({
+      selector: '#world-map',
+      map: 'world',
+      zoomButtons: true,
+      zoomOnScroll: false,
+      backgroundColor: 'transparent',
+      markersSelectable: false,
+      regionStyle: {
+        initial: {
+          fill: bodyColor,
+          fillOpacity: 0.35,
+          stroke: 'none'
+        },
+        hover: {
+          fillOpacity: 0.5
+        }
+      },
+      markerStyle: {
+        initial: {
+          fill: theme,
+          stroke: 'none'
+        }
+      }
+    });
+  }
 }

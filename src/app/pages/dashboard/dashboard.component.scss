@@ -28,7 +28,8 @@
   transform: translateY(-50%) translateX(100%);
   height: auto;
   max-height: 90vh;
-  width: 320px;
+  width: 290px;
+  max-width: 96vw;
   z-index: 2100;
   opacity: 1;
   visibility: visible;
@@ -64,7 +65,7 @@
   user-select: none;
 }
 .hud-settings-group {
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 .hud-settings-title {
   font-size: 1.02rem;
@@ -74,22 +75,33 @@
   color: var(--muted-2);
 }
 .hud-settings-modes {
-  display: flex;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
 }
 .hud-settings-mode {
   flex: 1;
-  background: rgba(30,40,60,0.85);
-  border: 1.5px solid rgba(255,255,255,0.10);
-  border-radius: 8px;
-  padding: 6px 4px 2px 4px;
+  background: rgba(30,40,60,0.92);
+  border: 2px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 10px 8px 6px 8px;
   text-align: center;
   cursor: pointer;
   position: relative;
-  transition: border 0.2s;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  transition: border 0.2s, box-shadow 0.2s, transform 0.18s;
+}
+.hud-settings-mode:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 18px rgba(56,189,248,0.18);
+  transform: scale(1.04);
+  z-index: 2;
+// removed unmatched closing curly brace
 }
 .hud-settings-mode.active {
   border-color: var(--accent);
+  box-shadow: 0 4px 24px rgba(56,189,248,0.22);
+  transform: scale(1.06);
 }
 .hud-settings-mode img {
   width: 90px;
@@ -99,8 +111,11 @@
   margin-bottom: 2px;
 }
 .hud-settings-mode-label {
-  font-size: 0.92rem;
+  font-size: 1.08rem;
+  font-weight: 600;
   margin-bottom: 2px;
+  letter-spacing: 0.03em;
+  color: var(--accent);
 }
 .hud-settings-check {
   position: absolute;
@@ -209,16 +224,16 @@
 }
 
 .hud-card {
-  background: linear-gradient(180deg, rgba(18, 26, 42, 0.92), rgba(12, 18, 30, 0.85));
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
   border-radius: 16px;
-  box-shadow: 0 18px 38px rgba(5, 8, 14, 0.45);
+  box-shadow: var(--shadow);
   backdrop-filter: blur(14px);
   position: relative;
   overflow: hidden;
   transition: box-shadow 0.2s;
 .hud-card:hover {
-  box-shadow: 0 24px 48px rgba(56, 189, 248, 0.10);
+  box-shadow: 0 24px 48px var(--accent);
 }
 }
 
@@ -245,8 +260,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-  background: transparent;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
   color: var(--text);
   text-transform: capitalize;
   font-size: 1rem;
@@ -258,6 +273,7 @@
 .hud-card .card-body {
   padding: 1.25rem 1.35rem 1.35rem;
   color: var(--text);
+  background: var(--panel);
   font-size: 1rem;
 }
 
@@ -348,8 +364,26 @@
 }
 
 .table-dark {
-  --bs-table-bg: transparent;
-  --bs-table-border-color: rgba(255, 255, 255, 0.08);
+    thead {
+      background: var(--surface);
+      color: var(--text);
+    }
+    tbody tr {
+      background: var(--panel);
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+    th, td {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+  --bs-table-bg: var(--panel);
+  --bs-table-border-color: var(--border);
+  --bs-table-header-bg: var(--surface);
+  --bs-table-header-color: var(--text);
+  --bs-table-striped-bg: var(--bg-secondary);
+  --bs-table-striped-color: var(--text);
   color: var(--text);
   font-size: 0.97rem;
 }

@@ -19,6 +19,20 @@ export class ThemeService {
     this.themeSubject.next(theme);
     localStorage.setItem(this.storageKey, theme);
     this.applyTheme(theme);
+    // Set cover image for all pages
+    const cover = localStorage.getItem('hud-theme-cover');
+    if (cover) {
+      document.body.style.backgroundImage = `url('${cover}')`;
+      document.body.style.backgroundSize = 'cover';
+      document.body.style.backgroundRepeat = 'no-repeat';
+      document.body.style.backgroundPosition = 'center';
+    } else {
+      document.body.style.backgroundImage = '';
+    }
+    document.documentElement.style.backgroundImage = document.body.style.backgroundImage;
+    document.documentElement.style.backgroundSize = document.body.style.backgroundSize;
+    document.documentElement.style.backgroundRepeat = document.body.style.backgroundRepeat;
+    document.documentElement.style.backgroundPosition = document.body.style.backgroundPosition;
   }
 
   toggleTheme(): void {
@@ -27,6 +41,20 @@ export class ThemeService {
 
   applyTheme(theme: ThemeMode): void {
     document.body.classList.toggle('theme-light', theme === 'light');
+    // Set cover image for all pages
+    const cover = localStorage.getItem('hud-theme-cover');
+    if (cover) {
+      document.body.style.backgroundImage = `url('${cover}')`;
+      document.body.style.backgroundSize = 'cover';
+      document.body.style.backgroundRepeat = 'no-repeat';
+      document.body.style.backgroundPosition = 'center';
+    } else {
+      document.body.style.backgroundImage = '';
+    }
+    document.documentElement.style.backgroundImage = document.body.style.backgroundImage;
+    document.documentElement.style.backgroundSize = document.body.style.backgroundSize;
+    document.documentElement.style.backgroundRepeat = document.body.style.backgroundRepeat;
+    document.documentElement.style.backgroundPosition = document.body.style.backgroundPosition;
   }
 
   private getStoredTheme(): ThemeMode {

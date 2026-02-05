@@ -10,7 +10,7 @@
 	--text: #e2e8f0;
 	--muted: #94a3b8;
 	--muted-2: #64748b;
-	--accent: #5bc0ff;
+	--accent: #00e38c;
 	--border: rgba(255, 255, 255, 0.08);
 	--border-strong: rgba(255, 255, 255, 0.13);
 	--shadow: 0 18px 38px rgba(5, 8, 14, 0.45);
@@ -19,17 +19,17 @@
 }
 
 body.theme-light {
-	--bg: #f1f5f9;
-	--bg-secondary: #ffffff;
+	--bg: #fff;
+	--bg-secondary: #f1f5f9;
 	--panel: rgba(255, 255, 255, 0.9);
-	--surface: #ffffff;
+	--surface: #fff;
 	--text: #0f172a;
 	--muted: #475569;
 	--muted-2: #64748b;
-	--accent: #2563eb;
-	--border: rgba(148, 163, 184, 0.35);
-	--border-strong: rgba(148, 163, 184, 0.55);
-	--shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+	--accent: #00e38c;
+	--border: rgba(148, 163, 184, 0.18);
+	--border-strong: rgba(148, 163, 184, 0.35);
+	--shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
 	--pill: rgba(15, 23, 42, 0.08);
 	--pill-hover: rgba(15, 23, 42, 0.12);
 }
@@ -38,13 +38,25 @@ body.theme-light {
 html,
 body {
 	height: 100%;
-	background: radial-gradient(circle at 60% 0, rgba(56, 189, 248, 0.10), transparent 45%), var(--bg);
 	color: var(--text);
 	font-family: 'Inter', 'Segoe UI', 'Arial', system-ui, sans-serif;
 	font-size: 16px;
 	letter-spacing: 0.01rem;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+}
+
+body.theme-dark {
+	background-color: var(--bg);
+	background-image:
+		repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 32px),
+		repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 32px),
+		radial-gradient(circle at 60% 0, rgba(0, 227, 140, 0.10), transparent 45%);
+}
+
+body.theme-light {
+	background-color: var(--bg);
+	background-image: none;
 }
 
 body {
