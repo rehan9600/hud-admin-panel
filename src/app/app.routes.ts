@@ -6,6 +6,8 @@ import { PlaceholderComponent } from './pages/placeholder/placeholder.component'
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { AnalyticsComponent } from './pages/analytics/analytics.component';
 
+import { EmailInboxComponent } from './pages/email-inbox/email-inbox.component';
+
 export const routes: Routes = [
 	{
 		path: '',
@@ -21,6 +23,7 @@ export const routes: Routes = [
 			{ path: 'forms', component: PlaceholderComponent, data: { title: 'Forms', subtitle: 'Forms page.' } },
 			{ path: 'profile', component: PlaceholderComponent, data: { title: 'Profile', subtitle: 'User profile page.' } },
 			{ path: 'landing', component: PlaceholderComponent, data: { title: 'Landing Page', subtitle: 'Landing page.' } }
+			,{ path: 'email-inbox', component: EmailInboxComponent, data: { title: 'Email Inbox', subtitle: 'Email inbox page.' } }
 		]
 	}
 ];

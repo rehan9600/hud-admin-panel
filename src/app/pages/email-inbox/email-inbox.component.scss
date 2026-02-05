@@ -1,0 +1,414 @@
+// Email Inbox Card Wrapper
+.hud-inbox-card {
+  position: relative;
+  max-width: 1200px;
+  margin: 48px auto 0 auto;
+  background: rgba(17, 24, 39, 0.98);
+  border-radius: 28px;
+  box-shadow: 0 8px 40px 0 rgba(0,216,160,0.13), 0 1.5px 0 0 #00d8a0;
+  border: 2.5px solid #00d8a0;
+  overflow: hidden;
+  padding: 0;
+  z-index: 2;
+  width: 95vw;
+  min-width: 320px;
+}
+
+.hud-inbox-card-corner {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid #00ffc3;
+  box-shadow: 0 0 18px 6px #00ffc3, 0 0 0 0 #00d8a0;
+  opacity: 0.85;
+  z-index: 5;
+  background: transparent;
+}
+.hud-inbox-card-corner-tl {
+  top: -18px;
+  left: -18px;
+}
+.hud-inbox-card-corner-tr {
+  top: -18px;
+  right: -18px;
+}
+.hud-inbox-card-corner-bl {
+  bottom: -18px;
+  left: -18px;
+}
+.hud-inbox-card-corner-br {
+  bottom: -18px;
+  right: -18px;
+}
+.hud-inbox-list {
+  flex: 1.2;
+  min-width: 270px;
+  max-width: 320px;
+  border-right: 2px solid #00d8a0;
+  background: rgba(17, 24, 39, 0.98);
+  padding: 0.5rem 0;
+  overflow-y: auto;
+  max-height: 68vh;
+  min-height: 320px;
+  scrollbar-width: thin;
+  scrollbar-color: #00d8a0 #101b2a;
+  transition: background 0.2s, border 0.2s;
+}
+.hud-inbox-list::-webkit-scrollbar {
+  width: 8px;
+  background: #101b2a;
+  border-radius: 8px;
+}
+.hud-inbox-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00d8a0 0%, #0b1828 100%);
+  border-radius: 8px;
+}
+.hud-inbox-list::-webkit-scrollbar-thumb:hover {
+  background: #00ffc3;
+}
+.hud-inbox-list::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.hud-inbox-unread {
+  font-weight: 900 !important;
+  color: #fff !important;
+  letter-spacing: 0.01em;
+}
+// Compose Email Modal Styles
+.hud-compose-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hud-compose-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11,24,40,0.92);
+  backdrop-filter: blur(2px);
+  z-index: 1;
+}
+.hud-compose-dialog {
+  position: relative;
+  z-index: 2;
+  background: rgba(17,24,39,0.98);
+  border-radius: 16px;
+  box-shadow: 0 4px 32px rgba(0,216,160,0.18);
+  min-width: 340px;
+  max-width: 98vw;
+  width: 420px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+}
+.hud-compose-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.5rem 1rem 1.5rem;
+  border-bottom: 1.5px solid #00d8a0;
+  color: #00ffc3;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.hud-compose-close {
+  background: none;
+  border: none;
+  color: #00d8a0;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 0.2em 0.5em;
+  border-radius: 6px;
+  transition: background 0.18s;
+}
+.hud-compose-close:hover {
+  background: rgba(0,216,160,0.08);
+}
+.hud-compose-field {
+  display: flex;
+  flex-direction: column;
+  margin: 1.1rem 1.5rem 0 1.5rem;
+}
+.hud-compose-field label {
+  color: #7deec6;
+  font-size: 1.01rem;
+  font-weight: 600;
+  margin-bottom: 0.3em;
+}
+.hud-compose-input {
+  background: #101b2a;
+  border: 1.5px solid #00d8a0;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  padding: 0.6em 1em;
+  font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+  margin-bottom: 0.2em;
+  outline: none;
+  transition: border 0.18s, box-shadow 0.18s;
+}
+.hud-compose-input:focus {
+  border-color: #00ffc3;
+  box-shadow: 0 0 0 2px #00d8a0;
+}
+.hud-compose-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.hud-compose-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding: 1.2rem 1.5rem 1.5rem 1.5rem;
+}
+.hud-compose-send {
+  background: #00d8a0;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.6em 1.5em;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.hud-compose-send:hover {
+  background: #00b383;
+}
+.hud-compose-cancel {
+  background: #222e3c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  padding: 0.6em 1.5em;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.hud-compose-cancel:hover {
+  background: #00d8a0;
+  color: #fff;
+}
+// HUD Email Inbox Pixel-Perfect Styles
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+.hud-inbox-bg {
+  min-height: 100vh;
+  background: #0b1828;
+  position: relative;
+  z-index: 0;
+  &:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,rgba(0,216,160,0.04) 0%,rgba(11,24,40,0.95) 100%),
+      url('data:image/svg+xml;utf8,<svg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"><rect width="100%25" height="100%25" fill="none" stroke="%2300d8a0" stroke-width="1.5" stroke-dasharray="16%2C16" opacity="0.13"/></svg>');
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+.hud-inbox-container, .hud-inbox-header, .hud-inbox-tabs, .hud-inbox-tab, .hud-inbox-tab-active, .hud-inbox-tab-badge, .hud-inbox-newmsg, .hud-inbox-main, .hud-inbox-list, .hud-inbox-list-item, .hud-inbox-list-checkbox, .hud-inbox-list-content, .hud-inbox-list-from, .hud-inbox-list-subject, .hud-inbox-list-preview, .hud-inbox-list-time, .hud-inbox-detail, .hud-inbox-detail-header, .hud-inbox-detail-from, .hud-inbox-detail-time, .hud-inbox-detail-subject, .hud-inbox-detail-body, .hud-inbox-empty, .hud-inbox-empty-icon, .hud-inbox-empty-text {
+  font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif !important;
+  letter-spacing: 0.01em;
+}
+.hud-inbox-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh;
+}
+.hud-inbox-header {
+  margin-bottom: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 24, 40, 0.98);
+  box-shadow: 0 2px 12px rgba(0,216,160,0.10);
+  border-bottom: 2px solid #00d8a0;
+}
+.hud-inbox-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hud-inbox-tab {
+  color: #7deec6;
+  background: transparent;
+  border: none;
+  font-size: 1.13rem;
+  padding: 0.55rem 1.5rem 0.45rem 1.5rem;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, color 0.2s;
+}
+.hud-inbox-tab-active {
+  background: #00d8a0;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 2px 12px rgba(0,216,160,0.12);
+}
+.hud-inbox-tab-badge {
+  background: #222e3c;
+  color: #00d8a0;
+  border-radius: 8px;
+  font-size: 0.9em;
+  padding: 0.1em 0.5em;
+  margin-left: 0.3em;
+}
+.hud-inbox-newmsg {
+  background: #222e3c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  margin-left: 1.5rem;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.hud-inbox-newmsg:hover {
+  background: #00d8a0;
+  color: #fff;
+}
+.hud-inbox-main {
+  display: flex;
+  background: rgba(17, 24, 39, 0.85);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  min-height: 520px;
+  overflow: hidden;
+}
+.hud-inbox-list {
+  flex: 1.2;
+  border-right: 1px solid rgba(0,216,160,0.08);
+  background: transparent;
+  padding: 0.5rem 0;
+  overflow-y: auto;
+}
+.hud-inbox-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.18rem 2.2rem 1.18rem 1.7rem;
+  border-bottom: 1.5px solid rgba(0,216,160,0.16);
+  cursor: pointer;
+  transition: background 0.18s;
+  position: relative;
+  background: transparent;
+}
+.hud-inbox-list-item.selected, .hud-inbox-list-item:hover {
+  background: rgba(0,216,160,0.18);
+  box-shadow: 0 0 0 2px #00d8a0 inset;
+  outline: 2px solid #00d8a0;
+  z-index: 2;
+  border-radius: 10px;
+}
+.hud-inbox-list-item:focus {
+  outline: 2px solid #00d8a0;
+  z-index: 2;
+}
+.hud-inbox-list-item {
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.18s, outline 0.18s;
+}
+.hud-inbox-list-checkbox {
+  margin-top: 0.2rem;
+}
+.hud-inbox-list-content {
+  flex: 1;
+  min-width: 0;
+}
+.hud-inbox-list-from {
+  color: #00ffc3;
+  font-weight: 700;
+  font-size: 1.09rem;
+  margin-bottom: 0.08rem;
+  letter-spacing: 0.01em;
+}
+.hud-inbox-list-subject {
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.18rem;
+  margin-bottom: 0.08rem;
+  letter-spacing: 0.01em;
+}
+.hud-inbox-list-preview {
+  color: #7b8fa6;
+  font-size: 1.01rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 400;
+}
+.hud-inbox-list-time {
+  color: #7b8fa6;
+  font-size: 0.99rem;
+  min-width: 80px;
+  text-align: right;
+  margin-left: 0.5rem;
+  font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.hud-inbox-detail {
+  flex: 1.8;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  padding: 2.5rem 2.5rem 2.5rem 2rem;
+  color: #fff;
+}
+.hud-inbox-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
+}
+.hud-inbox-detail-from {
+  color: #7deec6;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.hud-inbox-detail-time {
+  color: #7b8fa6;
+  font-size: 0.98rem;
+}
+.hud-inbox-detail-subject {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: #fff;
+}
+.hud-inbox-detail-body {
+  color: #b0c4d6;
+  font-size: 1.05rem;
+}
+.hud-inbox-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  color: #7b8fa6;
+}
+.hud-inbox-empty-icon {
+  margin-bottom: 1.5rem;
+}
+.hud-inbox-empty-text {
+  font-size: 1.2rem;
+  font-weight: 500;
+}

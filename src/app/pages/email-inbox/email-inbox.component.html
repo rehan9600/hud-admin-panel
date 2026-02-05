@@ -1,0 +1,80 @@
+<div class="hud-inbox-bg">
+  <div class="hud-inbox-card">
+    <div class="hud-inbox-card-corner hud-inbox-card-corner-tl"></div>
+    <div class="hud-inbox-card-corner hud-inbox-card-corner-tr"></div>
+    <div class="hud-inbox-card-corner hud-inbox-card-corner-bl"></div>
+    <div class="hud-inbox-card-corner hud-inbox-card-corner-br"></div>
+    <div class="hud-inbox-container">
+      <div class="hud-inbox-header">
+      <div class="hud-inbox-tabs">
+        <span class="hud-inbox-tab">Mailboxes</span>
+        <span class="hud-inbox-tab" [class.hud-inbox-tab-active]="selectedTab === 'inbox'" (click)="selectTab('inbox')">Inbox</span>
+        <span class="hud-inbox-tab" [class.hud-inbox-tab-active]="selectedTab === 'sent'" (click)="selectTab('sent')">Sent</span>
+        <span class="hud-inbox-tab" [class.hud-inbox-tab-active]="selectedTab === 'drafts'" (click)="selectTab('drafts')">Drafts <span class="hud-inbox-tab-badge">{{ draftsEmails.length }}</span></span>
+        <span class="hud-inbox-tab" [class.hud-inbox-tab-active]="selectedTab === 'junk'" (click)="selectTab('junk')">Junk</span>
+        <button class="hud-inbox-newmsg" (click)="showCompose = true"><span>New Message</span> <i class="fa fa-pen"></i></button>
+      <!-- Compose Email Modal -->
+      <div class="hud-compose-modal" *ngIf="showCompose">
+        <div class="hud-compose-backdrop" (click)="showCompose = false"></div>
+        <div class="hud-compose-dialog">
+          <div class="hud-compose-header">
+            <span>New Message</span>
+            <button class="hud-compose-close" (click)="showCompose = false"><i class="fa fa-times"></i></button>
+          </div>
+          <form (submit)="sendEmail($event)">
+            <div class="hud-compose-field">
+              <label>To</label>
+              <input type="email" class="hud-compose-input" [(ngModel)]="compose.to" name="to" required />
+            </div>
+            <div class="hud-compose-field">
+              <label>Subject</label>
+              <input type="text" class="hud-compose-input" [(ngModel)]="compose.subject" name="subject" required />
+            </div>
+            <div class="hud-compose-field">
+              <label>Message</label>
+              <textarea class="hud-compose-input hud-compose-textarea" rows="6" [(ngModel)]="compose.body" name="body" required></textarea>
+            </div>
+            <div class="hud-compose-actions">
+              <button type="submit" class="hud-compose-send">Send</button>
+              <button type="button" class="hud-compose-cancel" (click)="showCompose = false">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      </div>
+      </div>
+      <div class="hud-inbox-main">
+      <div class="hud-inbox-list">
+        <div *ngFor="let email of emails" class="hud-inbox-list-item" [class.selected]="selectedEmail && selectedEmail.id === email.id" (click)="selectEmail(email)">
+          <div class="hud-inbox-list-checkbox"><input type="checkbox"></div>
+          <div class="hud-inbox-list-content">
+            <div class="hud-inbox-list-from">{{ email.sender }}</div>
+            <div class="hud-inbox-list-subject" [class.hud-inbox-unread]="email.unread">{{ email.subject }}</div>
+            <div class="hud-inbox-list-preview">{{ email.preview }}</div>
+          </div>
+          <div class="hud-inbox-list-time">{{ email.time }}</div>
+        </div>
+      </div>
+      <div class="hud-inbox-detail" *ngIf="selectedEmail; else noMessage">
+        <div class="hud-inbox-detail-header">
+          <div class="hud-inbox-detail-from">{{ selectedEmail.sender }}</div>
+          <div class="hud-inbox-detail-time">{{ selectedEmail.time }}</div>
+        </div>
+        <div class="hud-inbox-detail-subject">{{ selectedEmail.subject }}</div>
+        <div class="hud-inbox-detail-body" [innerHTML]="selectedEmail.body"></div>
+      </div>
+      <ng-template #noMessage>
+        <div class="hud-inbox-empty">
+          <div class="hud-inbox-empty-icon">
+            <svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="16" width="80" height="32" rx="6" stroke="#00d8a0" stroke-width="3"/>
+              <path d="M8 16L48 44L88 16" stroke="#00d8a0" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="hud-inbox-empty-text">No message selected</div>
+        </div>
+      </ng-template>
+      </div>
+    </div>
+  </div>
+</div>
